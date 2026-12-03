@@ -4,13 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import edu.saihs.touchsense.ble.TouchSenseService
+import edu.saihs.touchsense.ui.nav.AppNavigation
 import edu.saihs.touchsense.ui.theme.TouchSenseTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,8 +14,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TouchSenseTheme {
-
+                AppNavigation()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Reconnect to the saved device (no-op until one is chosen and permission is granted).
+        TouchSenseService.startIfReady(this)
     }
 }
